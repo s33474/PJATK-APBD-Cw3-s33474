@@ -1,4 +1,6 @@
+using System.IO.Compression;
 using LinqConsoleLab.PL.Data;
+using LinqConsoleLab.PL.Models;
 
 namespace LinqConsoleLab.PL.Exercises;
 
@@ -14,9 +16,8 @@ public sealed class ZadaniaLinq
     /// FROM Studenci
     /// WHERE Miasto = 'Warsaw';
     /// </summary>
-    public IEnumerable<string> Zadanie01_StudenciZWarszawy()
-    {
-        throw Niezaimplementowano(nameof(Zadanie01_StudenciZWarszawy));
+    public IEnumerable<string> Zadanie01_StudenciZWarszawy() {
+        return DaneUczelni.Studenci.Where(s => s.Miasto == "Warsaw").Select(e => $"{e.NumerIndeksu} {e.Imie} {e.Nazwisko} {e.Miasto}");
     }
 
     /// <summary>
@@ -28,9 +29,8 @@ public sealed class ZadaniaLinq
     /// SELECT Email
     /// FROM Studenci;
     /// </summary>
-    public IEnumerable<string> Zadanie02_AdresyEmailStudentow()
-    {
-        throw Niezaimplementowano(nameof(Zadanie02_AdresyEmailStudentow));
+    public IEnumerable<string> Zadanie02_AdresyEmailStudentow() {
+        return DaneUczelni.Studenci.Select(s => $"email: {s.Email}"); 
     }
 
     /// <summary>
@@ -43,9 +43,8 @@ public sealed class ZadaniaLinq
     /// FROM Studenci
     /// ORDER BY Nazwisko, Imie;
     /// </summary>
-    public IEnumerable<string> Zadanie03_StudenciPosortowani()
-    {
-        throw Niezaimplementowano(nameof(Zadanie03_StudenciPosortowani));
+    public IEnumerable<string> Zadanie03_StudenciPosortowani() {
+        return DaneUczelni.Studenci.OrderBy(s => s.Nazwisko).OrderBy(s => s.Nazwisko).Select(s => $"{s.NumerIndeksu} {s.Imie} {s.Nazwisko}");
     }
 
     /// <summary>
@@ -58,11 +57,9 @@ public sealed class ZadaniaLinq
     /// FROM Przedmioty
     /// WHERE Kategoria = 'Analytics';
     /// </summary>
-    public IEnumerable<string> Zadanie04_PierwszyPrzedmiotAnalityczny()
-    {
-        throw Niezaimplementowano(nameof(Zadanie04_PierwszyPrzedmiotAnalityczny));
+    public IEnumerable<string> Zadanie04_PierwszyPrzedmiotAnalityczny() {
+        return DaneUczelni.Przedmioty.Where(p => p.Kategoria == "Analytics").Select(p => $"{p.Nazwa} {p.DataStartu}").Take(1);
     }
-
     /// <summary>
     /// Zadanie:
     /// Sprawdź, czy w danych istnieje przynajmniej jeden nieaktywny zapis.
@@ -75,9 +72,9 @@ public sealed class ZadaniaLinq
     ///     WHERE CzyAktywny = 0
     /// ) THEN 1 ELSE 0 END;
     /// </summary>
-    public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
-    {
-        throw Niezaimplementowano(nameof(Zadanie05_CzyIstniejeNieaktywneZapisanie));
+    public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie() {
+        var test = DaneUczelni.Zapisy.Any(z => z.CzyAktywny = false);
+        return new [] {test ? "True" : "False"};
     }
 
     /// <summary>
@@ -90,9 +87,9 @@ public sealed class ZadaniaLinq
     /// THEN 1 ELSE 0 END
     /// FROM Prowadzacy;
     /// </summary>
-    public IEnumerable<string> Zadanie06_CzyWszyscyProwadzacyMajaKatedre()
-    {
-        throw Niezaimplementowano(nameof(Zadanie06_CzyWszyscyProwadzacyMajaKatedre));
+    public IEnumerable<string> Zadanie06_CzyWszyscyProwadzacyMajaKatedre() {
+        var test = DaneUczelni.Prowadzacy.Any(p => p.Katedra != null);
+        return new [] {test ? "True" : "False"};
     }
 
     /// <summary>
@@ -104,9 +101,9 @@ public sealed class ZadaniaLinq
     /// FROM Zapisy
     /// WHERE CzyAktywny = 1;
     /// </summary>
-    public IEnumerable<string> Zadanie07_LiczbaAktywnychZapisow()
-    {
-        throw Niezaimplementowano(nameof(Zadanie07_LiczbaAktywnychZapisow));
+    public IEnumerable<string> Zadanie07_LiczbaAktywnychZapisow() {
+        int count = DaneUczelni.Zapisy.Count(z => z.CzyAktywny = true);
+        return new[] { count.ToString() };
     }
 
     /// <summary>
@@ -118,9 +115,8 @@ public sealed class ZadaniaLinq
     /// FROM Studenci
     /// ORDER BY Miasto;
     /// </summary>
-    public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow()
-    {
-        throw Niezaimplementowano(nameof(Zadanie08_UnikalneMiastaStudentow));
+    public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow() {
+        return DaneUczelni.Studenci.Distinct().OrderBy(s => s.Miasto).Select(s => $"{s.Miasto}");
     }
 
     /// <summary>
@@ -133,9 +129,9 @@ public sealed class ZadaniaLinq
     /// FROM Zapisy
     /// ORDER BY DataZapisu DESC;
     /// </summary>
-    public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
-    {
-        throw Niezaimplementowano(nameof(Zadanie09_TrzyNajnowszeZapisy));
+    public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy() { 
+        return DaneUczelni.Zapisy.OrderByDescending(z => z.DataZapisu)
+            .Select(z => $"{z.DataZapisu} {z.Id} {z.PrzedmiotId}").Take(3);
     }
 
     /// <summary>
@@ -149,9 +145,12 @@ public sealed class ZadaniaLinq
     /// ORDER BY Nazwa
     /// OFFSET 2 ROWS FETCH NEXT 2 ROWS ONLY;
     /// </summary>
-    public IEnumerable<string> Zadanie10_DrugaStronaPrzedmiotow()
-    {
-        throw Niezaimplementowano(nameof(Zadanie10_DrugaStronaPrzedmiotow));
+    public IEnumerable<string> Zadanie10_DrugaStronaPrzedmiotow() {
+        return DaneUczelni.Przedmioty
+            .OrderBy(p => p.Nazwa)
+            .Skip(2) 
+            .Take(2) 
+            .Select(p => $"{p.Nazwa} {p.Kategoria}");
     }
 
     /// <summary>
